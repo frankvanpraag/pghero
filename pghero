@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Usage:
+#   PGHERO_MODE=rails PGHERO_APP_DIR=/path/to/app PGHERO_DATABASE_URL=postgres://... pghero-ctl start|stop|status
+#   PGHERO_MODE=docker PGHERO_DATABASE_URL=postgres://... pghero-ctl start|stop|status
+
+cd /Users/devosx/dev/pghero_localhost
+export PATH="$HOME/.rbenv/bin:$PATH"
+eval "$(rbenv init - zsh)"
+
+echo Starting server. Browse to http://127.0.0.1:3000/pghero/queries
+DATABASE_URL='postgres://localhost:5432/postgres' bin/rails server -p 3000
